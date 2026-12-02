@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Harbor Voyage — Star Ferry Photo Holder &amp; Stamp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --ferry-green-deep: #133829;
+      --ferry-green: #1b4d38;
+      --ferry-green-mid: #246147;
+      --mint-mist: #cfe0d6;
+      --cream-paper: #f7f2e7;
+      --cream-card: #fbf8f1;
+      --brass: #c99b3b;
+      --brass-light: #e7c878;
+      --ink: #16261f;
+      --ink-muted: #4b6157;
+      --stamp-crimson: #b8322a;
+      --outline-dark: #132920;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--ferry-green-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 155, 59, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(207, 224, 214, 0.14), transparent 42%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+      color: var(--cream-paper);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Top Decorative Harbor Stripe (echoing classic HK ferry & teammate header trim) */
+    .harbor-top-trim {
+      height: 8px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        #1b4d38 0%,
+        #1b4d38 25%,
+        #f7f2e7 25%,
+        #f7f2e7 50%,
+        #c99b3b 50%,
+        #c99b3b 75%,
+        #b8322a 75%,
+        #b8322a 100%
+      );
+      border-bottom: 2px solid var(--outline-dark);
+    }
+
+    /* Subtle Decorative Background Wave */
+    .bg-wave-svg {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      pointer-events: none;
+      opacity: 0.16;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 28px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .title-plaque {
+      background: rgba(19, 56, 41, 0.85);
+      border: 2px solid var(--brass);
+      border-radius: 18px;
+      padding: 14px 22px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25), inset 0 0 0 3px rgba(247, 242, 231, 0.08);
+      position: relative;
+    }
+
+    .site-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream-paper);
+      color: var(--outline-dark);
+      border: 1.5px solid var(--outline-dark);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--cream-paper);
+      text-shadow: 0 2px 0 var(--outline-dark);
+      line-height: 1.15;
+    }
+
+    .tagline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--brass-light);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Illustrated Emblem Navigation Buttons */
+    .emblem-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .emblem-btn {
+      background: var(--cream-card);
+      color: var(--outline-dark);
+      border: 2px solid var(--outline-dark);
+      border-radius: 18px;
+      padding: 10px 16px 11px;
+      min-width: 148px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--outline-dark), 0 12px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+    }
+
+    .emblem-btn:hover {
+      transform: translateY(-3px);
+      background: #ffffff;
+      box-shadow: 0 8px 0 var(--outline-dark), 0 16px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .emblem-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--outline-dark);
+    }
+
+    .emblem-btn.featured {
+      background: linear-gradient(180deg, #f5e2a8 0%, #e5be63 100%);
+    }
+
+    .emblem-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--ferry-green);
+      border: 2px solid var(--outline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-paper);
+    }
+
+    .emblem-btn.featured .emblem-icon-wrap {
+      background: var(--stamp-crimson);
+    }
+
+    .emblem-label {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.2;
+      color: var(--outline-dark);
+    }
+
+    /* Main Workspace Layout */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 28px 34px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3D Showcase Card */
+    .viewer-card {
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #e9efe9 65%, #d5e2da 100%);
+      border: 2.5px solid var(--outline-dark);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--outline-dark), 0 22px 45px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 510px;
+      position: relative;
+    }
+
+    .viewer-banner {
+      padding: 14px 18px;
+      background: rgba(251, 248, 241, 0.92);
+      border-bottom: 1.5px solid rgba(19, 41, 32, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rotate-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--outline-dark);
+      background: var(--mint-mist);
+      border: 1.5px solid var(--outline-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .interactive-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ferry-green);
+    }
+
+    model-viewer {
+      width: 100%;
+      flex: 1;
+      min-height: 410px;
+      --poster-color: transparent;
+    }
+
+    .viewer-bottom-strip {
+      padding: 12px 18px;
+      background: var(--ferry-green);
+      color: var(--cream-paper);
+      border-top: 2px solid var(--outline-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .detachable-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brass);
+      color: var(--outline-dark);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--outline-dark);
+      font-size: 12px;
+    }
+
+    /* Right Column: Scale, Ergonomics & Instax Comparison */
+    .info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .heritage-card {
+      background: var(--cream-card);
+      color: var(--ink);
+      border: 2.5px solid var(--outline-dark);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 7px 0 var(--outline-dark), 0 18px 36px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ferry-green);
+      background: var(--mint-mist);
+      border: 1px solid var(--outline-dark);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .heritage-card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--outline-dark);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .dimension-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ferry-green-deep);
+      color: var(--cream-paper);
+      border: 2px solid var(--outline-dark);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .dimension-readout strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      letter-spacing: 0.03em;
+      color: var(--brass-light);
+    }
+
+    .dimension-readout span {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    /* Visual Scale Comparison Stage */
+    .scale-stage {
+      background: #efe9dc;
+      border: 1.5px dashed var(--ferry-green);
+      border-radius: 16px;
+      padding: 16px 14px 12px;
+      margin-bottom: 12px;
+    }
+
+    .scale-figures {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+      padding-top: 6px;
+    }
+
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* Proportional boxes: 105x115mm vs Instax Mini 54x86mm (1px = 1mm scale) */
+    .box-ferry-scale {
+      width: 105px;
+      height: 115px;
+      border: 2px solid var(--outline-dark);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 58%, #1b4d38 58%, #1b4d38 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px;
+      box-shadow: 0 4px 0 rgba(19, 41, 32, 0.2);
+    }
+
+    .box-ferry-scale .mini-slot {
+      width: 54px;
+      height: 52px;
+      border: 1.5px dashed var(--brass);
+      background: rgba(207, 224, 214, 0.55);
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--outline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box-ferry-scale .mini-hull-label {
+      color: var(--cream-paper);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .box-instax-scale {
+      width: 54px;
+      height: 86px;
+      background: #ffffff;
+      border: 2px solid var(--outline-dark);
+      border-radius: 6px;
+      padding: 6px 5px 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 0 rgba(19, 41, 32, 0.2);
+    }
+
+    .instax-film-window {
+      flex: 1;
+      background: linear-gradient(135deg, #246147 0%, #6ba38c 100%);
+      border: 1px solid rgba(19, 41, 32, 0.25);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .scale-caption {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .scale-caption small {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-muted);
+      font-size: 10.5px;
+    }
+
+    .ergonomic-note {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .ergonomic-note strong {
+      color: var(--outline-dark);
+    }
+
+    /* Quick Feature Highlight Card */
+    .feature-strip-card {
+      background: linear-gradient(135deg, #1b4d38 0%, #133829 100%);
+      color: var(--cream-paper);
+      border: 2.5px solid var(--brass);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .feature-strip-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      color: var(--brass-light);
+      margin-bottom: 6px;
+    }
+
+    .feature-strip-card p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(247, 242, 231, 0.92);
+    }
+
+    /* Enriched Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 26, 19, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--cream-card);
+      color: var(--ink);
+      border: 3px solid var(--outline-dark);
+      border-radius: 24px;
+      max-width: 650px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 10px 0 var(--outline-dark), 0 28px 65px rgba(0, 0, 0, 0.45);
+      animation: modalRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalRise {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-top-ribbon {
+      background: var(--ferry-green);
+      color: var(--cream-paper);
+      padding: 18px 24px;
+      border-bottom: 2.5px solid var(--outline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brass);
+      color: var(--outline-dark);
+      border: 2px solid var(--outline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .modal-title {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--outline-dark);
+      background: var(--cream-paper);
+      color: var(--outline-dark);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: var(--brass-light);
+    }
+
+    .modal-body {
+      padding: 24px;
+      background-image: radial-gradient(rgba(27, 77, 56, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .modal-body p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .story-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--outline-dark);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .story-tile h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 17px;
+      color: var(--ferry-green);
+      margin-bottom: 4px;
+    }
+
+    .story-tile p {
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Dedicated Detachable Feature Callout inside Concept Modal */
+    .detachable-callout {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #f8ecc7 0%, #f1dc9b 100%);
+      border: 2px dashed var(--outline-dark);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .detachable-callout-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--ferry-green);
+      color: var(--cream-paper);
+      border: 1.5px solid var(--outline-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .detachable-callout h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--outline-dark);
+      margin-bottom: 4px;
+    }
+
+    .detachable-callout p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--outline-dark);
+      margin: 0;
+    }
+
+    /* Souvenir Ticket & Stamp Interaction */
+    .ticket-box {
+      border: 2.5px dashed var(--brass);
+      background: #fffdf8;
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 4px rgba(27, 77, 56, 0.05);
+    }
+
+    .ticket-route {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ferry-green);
+    }
+
+    .ticket-headline {
+      font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--outline-dark);
+    }
+
+    .ticket-slogan {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .ticket-meta {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(19, 41, 32, 0.14);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stamp-mark {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 3.5px solid var(--stamp-crimson);
+      color: var(--stamp-crimson);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: rotate(-18deg) scale(1.65);
+      pointer-events: none;
+      background: rgba(255, 253, 248, 0.45);
+    }
+
+    .stamp-mark.green-ink {
+      border-color: var(--ferry-green);
+      color: var(--ferry-green);
+    }
+
+    .stamp-mark::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1.5px dashed currentColor;
+    }
+
+    .stamp-mark.stamped {
+      animation: stampImpact 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampImpact {
+      0% {
+        opacity: 0;
+        transform: rotate(-22deg) scale(1.75);
+      }
+      70% {
+        opacity: 0.96;
+        transform: rotate(-13deg) scale(0.94);
+      }
+      100% {
+        opacity: 0.9;
+        transform: rotate(-15deg) scale(1);
+      }
+    }
+
+    .stamp-sub { font-size: 9px; letter-spacing: 0.14em; }
+    .stamp-main { font-size: 12px; letter-spacing: 0.08em; margin: 3px 0; }
+    .stamp-date { font-size: 9.5px; letter-spacing: 0.06em; }
+
+    .stamp-controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ink-toggle {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ink-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--outline-dark);
+      cursor: pointer;
+    }
+
+    .ink-dot.crimson { background: var(--stamp-crimson); }
+    .ink-dot.green { background: var(--ferry-green); }
+    .ink-dot.active { box-shadow: 0 0 0 3px var(--brass); transform: scale(1.08); }
+
+    .action-btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--outline-dark);
+    }
+
+    .action-btn.secondary {
+      background: #ffffff;
+      color: var(--outline-dark);
+    }
+
+    .action-btn.primary {
+      background: var(--ferry-green);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--outline-dark);
+    }
+
+    .action-btn.primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--outline-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="harbor-top-trim" aria-hidden="true"></div>
+
+  <!-- Subtle Harbor Wave Backdrop -->
+  <svg class="bg-wave-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#cfe0d6" d="M0,64 C240,120 480,10 720,64 C960,118 1200,14 1440,64 L1440,160 L0,160 Z"></path>
+    <path fill="#c99b3b" d="M0,105 C320,145 640,65 960,105 C1180,132 1320,90 1440,105 L1440,160 L0,160 Z"></path>
+  </svg>
+
+  <header>
+    <div class="title-plaque">
+      <div class="site-pill">
+        <!-- Anchor icon -->
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+        </svg>
+        Tsim Sha Tsui Pier &amp; Boat Proposal
+      </div>
+      <h1>The Harbor Voyage</h1>
+      <div class="tagline">Anchor Your Moments, Carry the Journey Home</div>
+    </div>
+
+    <nav class="emblem-nav" aria-label="Product Information & Interactive Stamp">
+      <button class="emblem-btn" data-open-modal="history">
+        <span class="emblem-icon-wrap" aria-hidden="true">
+          <!-- Lifebuoy / Heritage Ferry Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
+            <line x1="5.6" y1="5.6" x2="9.2" y2="9.2"/><line x1="14.8" y1="14.8" x2="18.4" y2="18.4"/>
+            <line x1="18.4" y1="5.6" x2="14.8" y2="9.2"/><line x1="9.2" y1="14.8" x2="5.6" y2="18.4"/>
+          </svg>
+        </span>
+        <span class="emblem-label">Historic<br/>Background</span>
+      </button>
+
+      <button class="emblem-btn" data-open-modal="concept">
+        <span class="emblem-icon-wrap" aria-hidden="true">
+          <!-- Compass / Design Blueprint Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+          </svg>
+        </span>
+        <span class="emblem-label">Concept &amp;<br/>Philosophy</span>
+      </button>
+
+      <button class="emblem-btn featured" data-open-modal="stamp">
+        <span class="emblem-icon-wrap" aria-hidden="true">
+          <!-- Souvenir Stamp Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19h14"/><path d="M6 15h12v2H6z"/>
+            <path d="M10 15V9.5a2.5 2.5 0 1 1 4 0V15"/>
+          </svg>
+        </span>
+        <span class="emblem-label">Stamp Voyage<br/>Ticket</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Interactive 3D Showcase -->
+    <section class="viewer-card" aria-label="Interactive 3D Product Showcase">
+      <div class="viewer-banner">
+        <div class="rotate-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+          You can freely rotate and zoom in/out to see more clearly.
+        </div>
+        <span class="interactive-tag">360° Live 3D Object</span>
+      </div>
+
+      <model-viewer
+        id="ferryViewer"
+        src="star_ferry_holder.glb"
+        alt="3D model of The Harbor Voyage Star Ferry desktop photo holder and stamp"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="1200"
+        rotation-per-second="16deg"
+        shadow-intensity="1"
+        camera-orbit="28deg 74deg 105%"
+        field-of-view="34deg"
+      ></model-viewer>
+
+      <div class="viewer-bottom-strip">
+        <span>Iconic Star Ferry hull · Brass mast stamp · Instax display slot</span>
+        <span class="detachable-pill">Detachable Photo Holder</span>
+      </div>
+    </section>
+
+    <!-- Right Column: Scale & Functional Highlights -->
+    <aside class="info-column">
+      <section class="heritage-card" aria-label="Dimensions and Instax Mini Scale Comparison">
+        <span class="card-kicker">Compact Desktop Scale</span>
+        <h2>Lightweight &amp; Pocket-Friendly</h2>
+
+        <div class="dimension-readout">
+          <div>
+            <span>Overall Dimensions</span><br />
+            <strong>105 mm &times; 32 mm &times; 115 mm</strong>
+          </div>
+          <span>1–2 Hands</span>
+        </div>
+
+        <div class="scale-stage">
+          <div class="scale-figures">
+            <div class="scale-item">
+              <div class="box-ferry-scale" aria-hidden="true">
+                <div class="mini-slot">PHOTO SLOT</div>
+                <div class="mini-hull-label">FERRY BASE</div>
+              </div>
+              <div class="scale-caption">
+                Ferry Holder
+                <small>105 &times; 115 mm</small>
+              </div>
+            </div>
+
+            <div class="scale-item">
+              <div class="box-instax-scale" aria-hidden="true">
+                <div class="instax-film-window">INSTAX</div>
+              </div>
+              <div class="scale-caption">
+                Instax Mini Film
+                <small>54 &times; 86 mm</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="ergonomic-note">
+          Sized slightly wider than a standard <strong>Instax Mini</strong> instant photo and slim enough at
+          <strong>32 mm</strong> depth, this lightweight keepsake can be comfortably picked up and held in
+          <strong>one or two hands</strong>.
+        </p>
+      </section>
+
+      <section class="feature-strip-card" aria-label="Modular Detachable Feature">
+        <h3>Modular &amp; Detachable Structure</h3>
+        <p>
+          <strong>The photo holder is detachable</strong>—allowing visitors to easily lift off the display frame
+          to swap Instax Mini memories, pack it flat for travel, or display the ferry base independently.
+        </p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Modal 1: Historic Background -->
+  <div class="modal-backdrop" id="modal-history" role="dialog" aria-modal="true" aria-labelledby="title-history">
+    <div class="modal-panel">
+      <div class="modal-top-ribbon">
+        <div class="modal-header-left">
+          <div class="modal-badge-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="modal-eyebrow">Victoria Harbour Heritage</div>
+            <h2 class="modal-title" id="title-history">Historic Background</h2>
+          </div>
+        </div>
+        <button class="close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          Inspired by Hong Kong's iconic <strong>Star Ferry</strong> and the maritime rhythm of
+          <strong>Tsim Sha Tsui Pier</strong>, The Harbor Voyage honors more than a century of daily cross-harbour
+          passage linking Kowloon and Hong Kong Island.
+        </p>
+        <div class="story-grid">
+          <div class="story-tile">
+            <h4>Green &amp; White Livery</h4>
+            <p>
+              The signature dark green hull, crisp white upper deck, and arrayed white lifebuoys preserve the
+              unmistakable silhouette of Victoria Harbour's classic vessels.
+            </p>
+          </div>
+          <div class="story-tile">
+            <h4>Pier Checkpoint Ritual</h4>
+            <p>
+              Echoes vintage ferry tokens, boarding gates, and pier-side kiosks where commuters and travelers pause
+              between land and water.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Concept & Philosophy (Includes Dedicated Detachable Callout Block) -->
+  <div class="modal-backdrop" id="modal-concept" role="dialog" aria-modal="true" aria-labelledby="title-concept">
+    <div class="modal-panel">
+      <div class="modal-top-ribbon">
+        <div class="modal-header-left">
+          <div class="modal-badge-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="modal-eyebrow">Design Proposal &amp; Craft</div>
+            <h2 class="modal-title" id="title-concept">Concept &amp; Philosophy</h2>
+          </div>
+        </div>
+        <button class="close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p>
+          <strong>Anchor Your Moments, Carry the Journey Home.</strong> Created for the Tsim Sha Tsui commercial pier
+          and boat site, this object bridges the site's <strong>Photo Booth</strong> and <strong>Checkpoint</strong>
+          experiences into one compact desktop artifact.
+        </p>
+
+        <div class="story-grid">
+          <div class="story-tile">
+            <h4>Tactile Memory Vessel</h4>
+            <p>
+              Transforms an instant Instax Mini print from the pier photo booth into a framed miniature voyage
+              on your desk.
+            </p>
+          </div>
+          <div class="story-tile">
+            <h4>Brass Mast Stamp Motif</h4>
+            <p>
+              Integrates maritime brass detailing inspired by pier checkpoint stamps so every visit leaves a
+              lasting physical mark.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dedicated Detachable Photo Holder Explanation Block -->
+        <div class="detachable-callout">
+          <div class="detachable-callout-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="7 10 12 5 17 10"/><line x1="12" y1="5" x2="12" y2="16"/><path d="M5 19h14"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Detachable Photo Holder Architecture</h4>
+            <p>
+              The upper photo holder is fully <strong>detachable</strong> from the ferry body. Users can easily lift
+              the frame off to insert or replace Instax Mini photos, pack the pieces flat inside a bag without
+              bending the frame, or style the miniature Star Ferry hull on its own.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Interactive Souvenir Stamp -->
+  <div class="modal-backdrop" id="modal-stamp" role="dialog" aria-modal="true" aria-labelledby="title-stamp">
+    <div class="modal-panel">
+      <div class="modal-top-ribbon">
+        <div class="modal-header-left">
+          <div class="modal-badge-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 19h14"/><path d="M6 15h12v2H6z"/><path d="M10 15V9.5a2.5 2.5 0 1 1 4 0V15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="modal-eyebrow">Pier Checkpoint Keepsake</div>
+            <h2 class="modal-title" id="title-stamp">Stamp Voyage Ticket</h2>
+          </div>
+        </div>
+        <button class="close-btn" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="ticket-box">
+          <div>
+            <div class="ticket-route">Victoria Harbour &middot; Tsim Sha Tsui Pier Checkpoint</div>
+            <div class="ticket-headline">The Harbor Voyage Pass</div>
+            <div class="ticket-slogan">"Anchor Your Moments, Carry the Journey Home"</div>
+          </div>
+
+          <div class="ticket-meta">
+            <span>SIZE: 105 &times; 32 &times; 115 MM</span>
+            <span id="ticketDate">DATE: -- --- ----</span>
+          </div>
+
+          <div class="stamp-mark" id="stampMark" aria-hidden="true">
+            <span class="stamp-sub">TST PIER</span>
+            <span class="stamp-main">HARBOR VOYAGE</span>
+            <span class="stamp-date" id="stampDateLabel">2026</span>
+          </div>
+        </div>
+
+        <div class="stamp-controls">
+          <div class="ink-toggle">
+            <span>Stamp Ink:</span>
+            <button class="ink-dot crimson active" data-ink="crimson" aria-label="Crimson ink"></button>
+            <button class="ink-dot green" data-ink="green" aria-label="Ferry green ink"></button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="action-btn secondary" id="resetStampBtn">Clear Stamp</button>
+            <button class="action-btn primary" id="pressStampBtn">Press Stamp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal open / close handlers
+    document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = "modal-" + btn.dataset.openModal;
+        const backdrop = document.getElementById(targetId);
+        if (backdrop) backdrop.classList.add("open");
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.closest(".modal-backdrop").classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+      }
+    });
+
+    // Interactive Souvenir Stamp
+    const stampMark = document.getElementById("stampMark");
+    const pressStampBtn = document.getElementById("pressStampBtn");
+    const resetStampBtn = document.getElementById("resetStampBtn");
+    const ticketDate = document.getElementById("ticketDate");
+    const stampDateLabel = document.getElementById("stampDateLabel");
+
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    }).toUpperCase();
+
+    ticketDate.textContent = "DATE: " + formattedDate;
+    stampDateLabel.textContent = formattedDate;
+
+    pressStampBtn.addEventListener("click", () => {
+      stampMark.classList.remove("stamped");
+      void stampMark.offsetWidth;
+      stampMark.classList.add("stamped");
+    });
+
+    resetStampBtn.addEventListener("click", () => {
+      stampMark.classList.remove("stamped");
+    });
+
+    document.querySelectorAll(".ink-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".ink-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        if (dot.dataset.ink === "green") {
+          stampMark.classList.add("green-ink");
+        } else {
+          stampMark.classList.remove("green-ink");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
